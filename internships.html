@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Internships</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Internship</h1>
+    <div id="result"></div>
+
+    <nav>
+        <div class="logo">Internshala</div>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="internships.html">Internships</a></li>
+           <li><a href="jobs.html">Jobs</a></li>
+           <li><a href="profile.html">Profile</a></li>
+           <li><a href="my-application.html">My Application</a></li>
+
+        </ul>
+    </nav>
+
+    <div class="page-title">
+        <h1>Latest Internships</h1>
+    </div>
+
+    <div class="internship-container">
+
+        <div class="internship-card">
+            <h2>Web Development Intern</h2>
+            <p><strong>Company:</strong> ABC Technologies</p>
+            <p><strong>Location:</strong> Remote</p>
+            <p><strong>Stipend:</strong> ₹10,000/month</p>
+            <a href="apply.html">
+            <button>Apply Now</button>
+</a>
+        </div>
+
+        <div class="internship-card">
+            <h2>Java Developer Intern</h2>
+            <p><strong>Company:</strong> XYZ Solutions</p>
+            <p><strong>Location:</strong> Delhi</p>
+            <p><strong>Stipend:</strong> ₹12,000/month</p>
+           <a href="apply.html">
+           <button>Apply Now</button>
+</a>
+        </div>
+
+        <div class="internship-card">
+            <h2>Data Analyst Intern</h2>
+            <p><strong>Company:</strong> Tech Hub</p>
+            <p><strong>Location:</strong> Bangalore</p>
+            <p><strong>Stipend:</strong> ₹15,000/month</p>
+           <a href="apply.html">
+    <button>Apply Now</button>
+</a>
+        </div>
+
+    </div>
+<script>
+async function getInternships() {
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/internships"
+        );
+
+        const data = await response.json();
+
+        document.getElementById("result").innerHTML =
+            JSON.stringify(data);
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+getInternships();
+</script>
+</body>
+</html>

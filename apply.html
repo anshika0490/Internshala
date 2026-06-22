@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply Internship</title>
+</head>
+<body>
+
+<h2>Apply for Internship</h2>
+
+<form id="applyForm">
+    <input type="text" id="name" placeholder="Enter Name" required>
+    <br><br>
+
+    <input type="email" id="email" placeholder="Enter Email" required>
+    <br><br>
+
+    <input type="text" id="internship" placeholder="Internship Name" required>
+    <br><br>
+
+    <button type="submit">Apply</button>
+</form>
+
+<p id="message"></p>
+
+<script>
+document.getElementById("applyForm").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        internship: document.getElementById("internship").value
+    };
+
+    const response = await fetch(
+        "http://localhost:5000/api/internships/apply",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        }
+    );
+
+    const result = await response.json();
+
+    document.getElementById("message").innerHTML =
+        result.message;
+});
+</script>
+
+</body>
+</html>
